@@ -90,7 +90,7 @@ const apiUrl = import.meta.env.PUBLIC_METRICS_URL || 'http://localhost:4001';
     <footer>
       <div class="wrap">
         {links.length > 0 && <p class="social">{links.map(([label, url]) => <a href={url} rel="noopener noreferrer">{label}</a>)}</p>}
-        <p>{s.author_name && <>© {new Date().getFullYear()} {s.author_name} · </>}Este sitio mide visitas de forma anónima: no guarda tu IP ni usa cookies.</p>
+        <p>{s.author_name && `© ${new Date().getFullYear()} ${s.author_name} · `}Este sitio mide visitas de forma anónima: no guarda tu IP ni usa cookies.</p>
       </div>
     </footer>
     <script is:inline src="/analytics.js" data-api={apiUrl} defer></script>
