@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
+import { LOCAL } from '../components/SiteLink.jsx';
 
 const stateOf = (p) =>
   p.status === 'draft' ? 'draft' : new Date(p.published_at) > new Date() ? 'scheduled' : 'published';
@@ -40,7 +41,7 @@ export default function Posts() {
   };
 
   const share = async (p) => {
-    const base = siteUrl || 'http://localhost:4321';
+    const base = siteUrl || LOCAL;
     const url = `${base}/blog/${p.slug}`;
     if (navigator.share) {
       try { await navigator.share({ title: p.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -90,7 +91,7 @@ export default function Posts() {
                   <td>{p.tags.map((t) => <span key={t} className="chip static">#{t}</span>)}</td>
                   <td>{p.status === 'published' && p.published_at ? new Date(p.published_at).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : '—'}</td>
                   <td className="actions">
-                    {st === 'published' && <a className="btn mini view-live" href={`${siteUrl || 'http://localhost:4321'}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer">Ver ↗</a>}
+                    {st === 'published' && <a className="btn mini view-live" href={`${siteUrl || LOCAL}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer">Ver ↗</a>}
                     <Link className="btn mini" to={`/posts/${p.id}`}>Editar</Link>
                     <button className="mini" onClick={() => copy(p)}>Copiar</button>
                     <button className="mini" disabled={st !== 'published'} title={st === 'published' ? 'Compartir enlace' : 'Solo artículos publicados'} onClick={() => share(p)}>Compartir</button>

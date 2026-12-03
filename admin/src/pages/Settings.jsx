@@ -108,7 +108,7 @@ export default function Settings() {
         <h3>Sitio</h3>
         <div className="grid2">
           <label>Nombre del sitio<input value={s.site_name} maxLength={100} onChange={set('site_name')} /></label>
-          <label>URL pública del sitio (para compartir)<input value={s.site_url} onChange={set('site_url')} placeholder="https://mi-blog.vercel.app" /></label>
+          <label>URL pública del sitio (para compartir)<input value={s.site_url} onChange={set('site_url')} placeholder="https://mi-blog.duckdns.org" /></label>
         </div>
       </div>
 

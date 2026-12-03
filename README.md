@@ -28,3 +28,11 @@ El panel usa `/api` en su mismo origen: en local lo reenvía Vite (`admin/vite.c
 ```
 npm run build
 ```
+
+## Producción
+
+El sitio se ejecuta con Node (`node web/dist/server/entry.mjs`) y el panel son archivos estáticos (`admin/dist`).
+Antes de compilar define `API_URL`, `PUBLIC_API_URL`, `PUBLIC_METRICS_URL` y `VITE_SITE_URL`.
+
+Está desplegado en AWS EC2: [sitio](https://blogneto.duckdns.org) y [panel](https://admin.blogneto.duckdns.org).
+Los scripts de despliegue están en el [repositorio de las APIs](https://github.com/neto847/APIs_blog_neto/tree/main/deploy).

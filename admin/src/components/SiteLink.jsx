@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 
-const LOCAL = 'http://localhost:4321';
+// Si no hay «URL pública» en Ajustes: la definida al compilar o la de desarrollo
+export const LOCAL = import.meta.env.VITE_SITE_URL || 'http://localhost:4321';
 
 // URL pública del sitio: la de Ajustes; en local, el servidor de desarrollo de Astro.
 export function useSiteUrl() {
