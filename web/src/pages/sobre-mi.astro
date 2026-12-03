@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSettings, socialLinks, renderMarkdown, mediaUrl } from '../lib/api.js';
+
+const s = await getSettings();
+const links = socialLinks(s);
+const about = renderMarkdown(s.about || s.bio || '');
+---
+<Layout title="Sobre mí" description={s.bio || s.headline}>
+  <div class="hero">
+    {s.author_photo && <img src={mediaUrl(s.author_photo)} alt={s.author_name} />}
+    <div>
+      <h1>{s.author_name || 'Sobre mí'}</h1>
+      {s.headline && <p><strong>{s.headline}</strong></p>}
+    </div>
+  </div>
+  <div class="prose" set:html={about} />
+  {links.length > 0 && <p class="social">{links.map(([label, url]) => <a href={url} rel="noopener noreferrer">{label}</a>)}</p>}
+  <p><a href="/portafolio">Ver mi portafolio y trayectoria →</a></p>
+</Layout>

@@ -1,0 +1,10 @@
+{
+  "name": "frontend-blog-neto",
+  "private": true,
+  "workspaces": ["admin", "web"],
+  "scripts": {
+    "dev:admin": "npm run dev -w admin",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w admin && npm run build -w web"
+  }
+}

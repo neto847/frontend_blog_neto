@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/metrics/:path*", "destination": "https://REEMPLAZA-CON-LA-URL-DE-API-METRICS.vercel.app/api/metrics/:path*" },
+    { "source": "/api/:path*", "destination": "https://REEMPLAZA-CON-LA-URL-DE-API-ADMIN.vercel.app/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

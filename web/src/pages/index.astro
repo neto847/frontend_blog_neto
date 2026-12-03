@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, getPortfolio, getSettings, socialLinks, formatDate, mediaUrl } from '../lib/api.js';
+
+const [posts, s, portfolio] = await Promise.all([getPosts(), getSettings(), getPortfolio()]);
+// Portada: proyectos destacados o en desarrollo (la API ya los ordena)
+const projects = portfolio.projects.filter((p) => p.featured || p.status === 'in_progress').slice(0, 4);
+const STATUS = { in_progress: 'En desarrollo', paused: 'En pausa', done: 'Terminado' };
+const links = socialLinks(s);
+---
+<Layout title={s.author_name ? `${s.author_name} · ${s.headline || 'Desarrollador'}` : s.site_name} description={s.bio || s.headline}>
+  <div class="hero">
+    {s.author_photo && <img src={mediaUrl(s.author_photo)} alt={s.author_name} />}
+    <div>
+      <h1>{s.author_name || s.site_name}</h1>
+      {s.headline && <p><strong>{s.headline}</strong></p>}
+    </div>
+  </div>
+  {s.bio && <p>{s.bio}</p>}
+  {links.length > 0 && <p class="social">{links.map(([label, url]) => <a href={url} rel="noopener noreferrer">{label}</a>)}</p>}
+  <p><a href="/sobre-mi">Más sobre mí →</a></p>
+
+  {projects.length > 0 && (
+    <>
+      <h2>Proyectos</h2>
+      {projects.map((p) => (
+        <div class="card">
+          {p.featured && <span class="ref">[★ DESTACADO]</span>}
+          {p.image_url && <img class="project-img" src={mediaUrl(p.image_url)} alt={p.title} />}
+          <h3>{p.title}</h3>
+          <span class={`status ${p.status}`}>● {STATUS[p.status]}</span>
+          <p>{p.description}</p>
+          <p>{p.tech.map((t) => <span class="tag">{t}</span>)}</p>
+          <p>
+            {p.repo_url && <a href={p.repo_url} rel="noopener noreferrer">Código</a>}
+            {p.repo_url && p.demo_url && ' · '}
+            {p.demo_url && <a href={p.demo_url} rel="noopener noreferrer">Demo</a>}
+          </p>
+        </div>
+      ))}
+      <p><a href="/portafolio">Ver portafolio completo →</a></p>
+    </>
+  )}
+
+  <h2>Últimos artículos</h2>
+  {posts.length === 0 && <p class="muted">Todavía no hay artículos publicados.</p>}
+  {posts.slice(0, 5).map((p) => (
+    <div class="card">
+      <h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3>
+      <span class="muted">{formatDate(p.published_at)}</span>
+      <p>{p.excerpt}</p>
+    </div>
+  ))}
+  <p><a href="/blog">Ver todos →</a></p>
+</Layout>

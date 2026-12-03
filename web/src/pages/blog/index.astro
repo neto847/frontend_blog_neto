@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, getTags, formatDate, mediaUrl, readingMinutes } from '../../lib/api.js';
+
+const tag = (Astro.url.searchParams.get('tag') || '').trim().toLowerCase();
+const [posts, tags] = await Promise.all([getPosts(tag), getTags().catch(() => [])]);
+---
+<Layout title={tag ? `#${tag}` : 'Blog'} description="Artículos sobre desarrollo de software">
+  <h1>Blog</h1>
+  {tags.length > 0 && (
+    <p>
+      <a class:list={['tag', { on: !tag }]} href="/blog">Todos</a>
+      {tags.map((t) => <a class:list={['tag', { on: t.name === tag }]} href={`/blog?tag=${encodeURIComponent(t.name)}`}>#{t.name}</a>)}
+    </p>
+  )}
+  {posts.length === 0 && <p class="muted">{tag ? `No hay artículos con #${tag}.` : 'Todavía no hay artículos publicados.'}</p>}
+  {posts.map((p, i) => (
+    <div class="card">
+      <span class="ref">[POST_{String(i + 1).padStart(3, '0')}]</span>
+      {p.cover_url && <img class="cover" src={mediaUrl(p.cover_url)} alt="" />}
+      <h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3>
+      <span class="muted">{formatDate(p.published_at)} · {readingMinutes(p.length)} min de lectura</span>
+      <p>{p.excerpt}</p>
+      <p>{p.tags.map((t) => <a class="tag" href={`/blog?tag=${encodeURIComponent(t)}`}>#{t}</a>)}</p>
+    </div>
+  ))}
+</Layout>

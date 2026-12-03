@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPost, renderMarkdown, formatDate, mediaUrl } from '../../lib/api.js';
+
+const post = await getPost(Astro.params.slug);
+if (!post) return new Response('Artículo no encontrado', { status: 404 });
+const html = renderMarkdown(post.content_md);
+---
+<Layout title={post.title} description={post.excerpt}>
+  <article>
+    <h1>{post.title}</h1>
+    <div class="specbar"><span>[DOC_REF] <b>{post.slug || 'post'}</b></span><span>[REV] <b>{formatDate(post.published_at)}</b></span><span>[STATUS] <b>PUBLISHED</b></span></div>
+    {post.cover_url && <img class="cover" src={mediaUrl(post.cover_url)} alt="" />}
+    <p>{post.tags.map((t) => <a class="tag" href={`/blog?tag=${encodeURIComponent(t)}`}>#{t}</a>)}</p>
+    <div class="prose" set:html={html} />
+  </article>
+  <p><a href="/blog">← Volver al blog</a></p>
+</Layout>

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPortfolio, getSettings, mediaUrl, KIND_LABEL } from '../lib/api.js';
+
+const [{ projects, career }, s] = await Promise.all([getPortfolio(), getSettings()]);
+const STATUS = { in_progress: 'En desarrollo', paused: 'En pausa', done: 'Terminado' };
+const range = (e) => (e.start_date ? `${e.start_date} – ${e.end_date || 'actualidad'}` : '');
+const groups = Object.keys(KIND_LABEL).map((k) => [k, career.filter((c) => c.kind === k)]).filter(([, l]) => l.length);
+---
+<Layout title="Portafolio" description={`Proyectos y trayectoria de ${s.author_name}`}>
+  <h1>Portafolio</h1>
+
+  <h2>Proyectos</h2>
+  {projects.length === 0 && <p class="muted">Aún no hay proyectos.</p>}
+  {projects.map((p, i) => (
+    <div class="card">
+      <span class="ref">{p.featured ? '[★ DESTACADO]' : `[PRJ_${String(i + 1).padStart(2, '0')}]`}</span>
+      {p.image_url && <img class="project-img" src={mediaUrl(p.image_url)} alt={p.title} />}
+      <h3>{p.title}</h3>
+      <p><span class={`status ${p.status}`}>● {STATUS[p.status]}</span></p>
+      <p>{p.description}</p>
+      <p>{p.tech.map((t) => <span class="tag">{t}</span>)}</p>
+      <p>
+        {p.repo_url && <a href={p.repo_url} rel="noopener noreferrer">Código</a>}
+        {p.demo_url && <> · <a href={p.demo_url} rel="noopener noreferrer">Demo</a></>}
+      </p>
+    </div>
+  ))}
+
+  <h2>Carrera</h2>
+  {groups.length === 0 && <p class="muted">Aún no hay entradas.</p>}
+  {groups.map(([kind, list]) => (
+    <>
+      <h3 class="muted" style="margin-top:1.4rem">{KIND_LABEL[kind]}</h3>
+      <div class="timeline">
+        {list.map((e) => (
+          <div class="card">
+            <h3>{e.title}{e.institution && <> · {e.institution}</>}</h3>
+            {range(e) && <span class="muted">{range(e)}</span>}
+            {e.description && <p>{e.description}</p>}
+            {e.credential_url && <p><a href={e.credential_url} rel="noopener noreferrer">Ver credencial</a></p>}
+          </div>
+        ))}
+      </div>
+    </>
+  ))}
+</Layout>
